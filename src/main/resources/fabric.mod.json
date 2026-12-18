@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "the_glow",
+	"version": "${version}",
+	"name": "The Glow",
+	"description": "This mod adds an immersive new dimension called The Glow.",
+	"authors": [
+		"amethystcutie"
+	],
+	"contact": {
+		"homepage": "https://amethyst.gay/",
+		"sources": "https://github.com/amethystcutie/the-glow"
+	},
+	"license": "MIT",
+	"icon": "assets/the_glow/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "gay.amethyst.the_glow.TheGlow",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "gay.amethyst.the_glow.client.TheGlowClient",
+				"adapter": "kotlin"
+			}
+		],
+		"fabric-datagen": [
+			{
+				"value": "gay.amethyst.the_glow.client.TheGlowDataGenerator",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"the_glow.mixins.json",
+		{
+			"config": "the_glow.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.4 <26.5",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
