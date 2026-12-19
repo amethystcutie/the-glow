@@ -16,7 +16,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		register("the-glow") {
+		register("the_glow") {
 			sourceSet(sourceSets.main.get())
 			sourceSet(sourceSets.getByName("client"))
 		}
@@ -26,7 +26,7 @@ loom {
 fabricApi {
 	configureDataGeneration {
 		client = true
-		modId = "the-glow"
+		modId = "the_glow"
 	}
 }
 
