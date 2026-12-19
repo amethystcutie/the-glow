@@ -2,19 +2,34 @@ package gay.amethyst.the_glow.items
 
 import gay.amethyst.the_glow.TheGlow
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 
 object ModItems {
+	val THE_GLOW_TAB_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), TheGlow.id("creative_tab"))
+	val THE_GLOW_TAB = FabricCreativeModeTab.builder()
+		.icon { ItemStack(RAW_KYANITE) }
+		.title(Component.translatable("creativeTab.the_glow"))
+		.build()
+
 	val items = mutableMapOf<Item, ItemData>()
 	private val tabRegistry = mutableMapOf<ResourceKey<CreativeModeTab>, MutableList<Item>>()
 
-	val KYANITE = register("raw_kyanite").addToTab(CreativeModeTabs.INGREDIENTS)
+	// . ݁✨ ۶ৎ ݁˖❄️. ݁ ~items here~ =^. .^= .🎀˚❆ .˚
+	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+	val RAW_KYANITE = register("raw_kyanite").addToTab(CreativeModeTabs.INGREDIENTS)
+	val KYANITE = register("kyanite").addToTab(CreativeModeTabs.INGREDIENTS)
+
+	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 	fun register(id: String, factory: (Item.Properties) -> Item = ::Item, props: Item.Properties = Item.Properties()): Item {
 		val key = createId(id)
@@ -29,9 +44,13 @@ object ModItems {
 
 	fun createId(id: String) = ResourceKey.create(Registries.ITEM, TheGlow.id(id))
 
-	fun Item.addToTab(tab: ResourceKey<CreativeModeTab>) = this.also {
+	fun Item.addToTab(tab: ResourceKey<CreativeModeTab>, alsoModTab: Boolean = true) = this.also {
 		tabRegistry.getOrPut(tab) { mutableListOf() }
 			.add(this)
+		if (alsoModTab) {
+			tabRegistry.getOrPut(THE_GLOW_TAB_KEY) { mutableListOf() }
+				.add(this)
+		}
 	}
 
 	fun init() {
