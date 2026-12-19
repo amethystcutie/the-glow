@@ -15,5 +15,9 @@ class ModEnglishLangProvider(packOutput: FabricPackOutput, registryLookup: Compl
 		ModItems.items.forEach { [item, data] ->
 			translationBuilder.add(item, data.name ?: data.id.snakeToTitle())
 		}
+
+		packOutput.modContainer.findPath("assets/the_glow/lang/en_us.template.json").ifPresent {
+			translationBuilder.add(it)
+		}
 	}
 }

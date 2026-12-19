@@ -7,6 +7,7 @@ import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.TextColor
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.CreativeModeTabs
@@ -17,7 +18,7 @@ object ModItems {
 	val THE_GLOW_TAB_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), TheGlow.id("creative_tab"))
 	val THE_GLOW_TAB = FabricCreativeModeTab.builder()
 		.icon { ItemStack(RAW_KYANITE) }
-		.title(Component.translatable("creativeTab.the_glow"))
+		.title(Component.translatable("creativeTab.the_glow").withColor(TextColor.LIGHT_PURPLE))
 		.build()
 
 	val items = mutableMapOf<Item, ItemData>()
@@ -54,6 +55,8 @@ object ModItems {
 	}
 
 	fun init() {
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, THE_GLOW_TAB_KEY, THE_GLOW_TAB)
+
 		tabRegistry.forEach { [key, items] ->
 			CreativeModeTabEvents.modifyOutputEvent(key)
 				.register { tab -> items.forEach { item -> tab.accept(item) } }
