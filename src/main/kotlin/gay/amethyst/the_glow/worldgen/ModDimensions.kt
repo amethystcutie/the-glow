@@ -30,14 +30,15 @@ object ModDimensions {
 
 		context.register(THE_GLOW_TYPE, DimensionType(
 			false,
+			true,
 			false,
 			false,
-			false, Double.MIN_VALUE,
+			1.0,
 			0,
 			256,
 			256,
 			blocks.getOrThrow(BlockTags.INFINIBURN_OVERWORLD),
-			1f,
+			0.75f,
 			DimensionType.MonsterSettings(ConstantInt.of(0), 0),
 			DimensionType.Skybox.OVERWORLD,
 			CardinalLighting.Type.DEFAULT,
@@ -54,10 +55,10 @@ object ModDimensions {
 
 		val chunkGenerator = NoiseBasedChunkGenerator(
 			FixedBiomeSource(biomeRegistry.getOrThrow(Biomes.CHERRY_GROVE)),
-			noiseGenSettings.getOrThrow(NoiseGeneratorSettings.NETHER)
+			noiseGenSettings.getOrThrow(NoiseGeneratorSettings.FLOATING_ISLANDS)
 		)
 
-		val stem = LevelStem(dimTypes.getOrThrow(ModDimensions.THE_GLOW_TYPE), chunkGenerator)
+		val stem = LevelStem(dimTypes.getOrThrow(THE_GLOW_TYPE), chunkGenerator)
 
 		context.register(THE_GLOW_KEY, stem)
 	}

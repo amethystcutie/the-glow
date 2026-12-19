@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.nio.file.Files
 
 plugins {
 	id("net.fabricmc.fabric-loom")
@@ -58,6 +59,19 @@ tasks.processResources {
 
 tasks.withType<JavaCompile>().configureEach {
 	options.release = 25
+}
+
+tasks.named("runDatagen") {
+	val targetDir = layout.projectDirectory.dir("run/saves/New World/dimensions/the_glow/the_glow")
+		.asFile.toPath()
+
+	doLast {
+		if (Files.exists(targetDir)) {
+			Files.walk(targetDir).sorted(Comparator.reverseOrder()).forEach { path -> Files.deleteIfExists(path) }
+
+			logger.lifecycle("Deleted stale dimension folder in $targetDir")
+		}
+	}
 }
 
 kotlin {

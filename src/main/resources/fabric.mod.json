@@ -29,9 +29,13 @@
 		],
 		"fabric-datagen": [
 			{
-				"value": "gay.amethyst.the_glow.client.TheGlowDataGenerator",
+				"value": "gay.amethyst.the_glow.client.TheGlowClientDataGenerator",
 				"adapter": "kotlin"
-			}
+			},
+            {
+                "value": "gay.amethyst.the_glow.TheGlowDataGenerator",
+                "adapter": "kotlin"
+            }
 		]
 	},
 	"mixins": [
