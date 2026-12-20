@@ -4,12 +4,15 @@ import gay.amethyst.the_glow.TheGlow
 import gay.amethyst.the_glow.items.ModItems.ItemData
 import gay.amethyst.the_glow.items.ModItems.addToTab
 import gay.amethyst.the_glow.items.ModItems.items
+import gay.amethyst.the_glow.items.ModItems.tag
 import gay.amethyst.the_glow.worldgen.ModTreeGrowers
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.references.BlockItemId
+import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
+import net.minecraft.tags.TagKey
 import net.minecraft.util.ColorRGBA
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.CreativeModeTab
@@ -46,6 +49,7 @@ object ModBlocks {
 
 	val NEON_LOG = register("neon_log", ::RotatedPillarBlock, Blocks.OAK_LOG).noModel().addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 	val NEON_PLANKS = register("neon_planks", Blocks.OAK_PLANKS).noModel().addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+		.tagItem("minecraft:planks")
 
 	val RED_NEON_SAPLING = register("red_neon_sapling", { props -> SaplingBlock(ModTreeGrowers.RED_NEON_TREE, props
 	.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)) }).noModel().addToTab(
@@ -144,10 +148,18 @@ object ModBlocks {
 
 	fun Block.noModel() = this.also { blocks[this]?.model = BlockModel.NONE }
 
+	fun Block.tag(vararg tags: TagKey<Block>) = this.also { blocks[this]?.blockTags?.addAll(tags) }
+	fun Block.tagItem(vararg tags: TagKey<Item>) = this.also { blocks[this]?.itemTags?.addAll(tags) }
+
+	fun Block.tag(vararg tags: String) = this.tag(*tags.map { TagKey.create(Registries.BLOCK, Identifier.parse(it)) }.toTypedArray())
+	fun Block.tagItem(vararg tags: String) = this.tagItem(*tags.map { TagKey.create(Registries.ITEM, Identifier.parse(it)) }.toTypedArray())
+
 	data class BlockData(val id: String) {
 		var name: String? = null
 		var modelType: BlockModelType = BlockModelType.TRIVIAL_BLOCK
 		var model: BlockModel = BlockModel.CUBE
 		var translucent: Boolean = false
+		val itemTags: MutableList<TagKey<Item>> = mutableListOf()
+		val blockTags: MutableList<TagKey<Block>> = mutableListOf()
 	}
 }

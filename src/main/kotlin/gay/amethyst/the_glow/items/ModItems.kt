@@ -1,6 +1,7 @@
 package gay.amethyst.the_glow.items
 
 import gay.amethyst.the_glow.TheGlow
+import gay.amethyst.the_glow.blocks.ModBlocks.blocks
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab
 import net.minecraft.core.Registry
@@ -8,11 +9,14 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.TextColor
+import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
+import net.minecraft.tags.TagKey
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.block.Block
 
 object ModItems {
 	val THE_GLOW_TAB_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), TheGlow.id("creative_tab"))
@@ -28,6 +32,7 @@ object ModItems {
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 	val RAW_KYANITE = register("raw_kyanite").addToTab(CreativeModeTabs.INGREDIENTS)
+		.tag("c:raw_materials")
 	val KYANITE = register("kyanite").addToTab(CreativeModeTabs.INGREDIENTS)
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -65,9 +70,13 @@ object ModItems {
 
 	fun Item.set(data: ItemData.() -> Unit) = this.also { items[this]?.data() }
 
+	fun Item.tag(vararg tags: TagKey<Item>) = this.also { items[this]?.tags?.addAll(tags) }
+	fun Item.tag(vararg tags: String) = this.tag(*tags.map { TagKey.create(Registries.ITEM, Identifier.parse(it)) }.toTypedArray())
+
 	data class ItemData(val id: String) {
 		var name: String? = null
 		var model: ItemModel = ItemModel.ITEM
+		val tags = mutableListOf<TagKey<Item>>()
 	}
 
 	enum class ItemModel {

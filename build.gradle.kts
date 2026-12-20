@@ -42,7 +42,9 @@ dependencies {
 
 	localRuntime("maven.modrinth:sodium:mc26.4-0.9.4-fabric")
 	localRuntime("maven.modrinth:iris:1.12.5+26.4.1-fabric")
-	localRuntime("maven.modrinth:rrv:9.0.4+26.4-fabric")
+	localRuntime("maven.modrinth:rei:26.4.827+fabric")
+	localRuntime("maven.modrinth:cloth-config:26.4.173+fabric")
+	localRuntime("maven.modrinth:architectury-api:23.3.4+fabric")
 	localRuntime("maven.modrinth:jade:26.4.3+fabric")
 	localRuntime("maven.modrinth:modmenu:22.0.0-rc.1")
 
