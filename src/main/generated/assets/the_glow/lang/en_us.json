@@ -1,8 +1,16 @@
 {
+  "block.the_glow.blue_neon": "Blue Neon",
   "block.the_glow.glitter": "Glitter",
   "block.the_glow.glittering_pearlslate": "Glittering Pearlslate",
+  "block.the_glow.green_neon": "Green Neon",
   "block.the_glow.kyanite_ore": "Kyanite Ore",
+  "block.the_glow.neon_log": "Neon Log",
+  "block.the_glow.neon_planks": "Neon Planks",
+  "block.the_glow.orange_neon": "Orange Neon",
   "block.the_glow.pearlslate": "Pearlslate",
+  "block.the_glow.purple_neon": "Purple Neon",
+  "block.the_glow.red_neon": "Red Neon",
+  "block.the_glow.yellow_neon": "Yellow Neon",
   "creativeTab.the_glow": "The Glow",
   "item.the_glow.kyanite": "Kyanite",
   "item.the_glow.raw_kyanite": "Raw Kyanite"

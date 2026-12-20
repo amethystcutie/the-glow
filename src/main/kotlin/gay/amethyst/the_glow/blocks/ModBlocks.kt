@@ -1,7 +1,9 @@
 package gay.amethyst.the_glow.blocks
 
 import gay.amethyst.the_glow.TheGlow
+import gay.amethyst.the_glow.items.ModItems.ItemData
 import gay.amethyst.the_glow.items.ModItems.addToTab
+import gay.amethyst.the_glow.items.ModItems.items
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -15,6 +17,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.ColoredFallingBlock
+import net.minecraft.world.level.block.RotatedPillarBlock
 import net.minecraft.world.level.block.state.BlockBehaviour
 
 object ModBlocks {
@@ -27,6 +30,16 @@ object ModBlocks {
 	val PEARLSLATE = register("pearlslate", Blocks.STONE).addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 	val GLITTERING_PEARLSLATE = register("glittering_pearlslate", Blocks.AMETHYST_BLOCK).addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 	val KYANITE_ORE = register("kyanite_ore", Blocks.IRON_ORE).addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+
+	val RED_NEON = register("red_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val ORANGE_NEON = register("orange_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val YELLOW_NEON = register("yellow_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val GREEN_NEON = register("green_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val BLUE_NEON = register("blue_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val PURPLE_NEON = register("purple_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+
+	val NEON_LOG = register("neon_log", ::RotatedPillarBlock, Blocks.OAK_LOG).set { model = BlockModel.COLUMN }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val NEON_PLANKS = register("neon_planks", Blocks.OAK_PLANKS).addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -89,17 +102,12 @@ object ModBlocks {
 		this.asItem().addToTab(tab, alsoModTab)
 	}
 
+	fun Block.set(data: BlockData.() -> Unit) = this.also { blocks[this]?.data() }
+
 	data class BlockData(val id: String) {
 		var name: String? = null
+		var modelType: BlockModelType = BlockModelType.TRIVIAL_BLOCK
 		var model: BlockModel = BlockModel.CUBE
-	}
-
-	enum class BlockModel {
-		CUBE, CUBE_INNER_FACES, CUBE_MIRRORED, COLUMN, COLUMN_HORIZONTAL, CUBE_BOTTOM_TOP,
-		CUBE_BOTTOM_TOP_INDENTED, ORIENTABLE_ONLY_TOP, ORIENTABLE, CARPET, MOSSY_CARPET_SIDE,
-		FLOWERBED_1, FLOWERBED_2, FLOWERBED_3, FLOWERBED_4, LEAF_LITTER_1, LEAF_LITTER_2,
-		LEAF_LITTER_3, LEAF_LITTER_4, GLAZED_TERRACOTTA, CORAL_FAN, ANVIL, LEAVES, LANTERN,
-		HANGING_LANTERN, CHAIN, SEAGRASS, COLUMN_ALT, COLUMN_HORIZONTAL_ALT, TOP_BOTTOM_WITH_WALL,
-		COLUMN_WITH_WALL
+		var translucent: Boolean = false
 	}
 }
