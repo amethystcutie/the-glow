@@ -4,6 +4,7 @@ import gay.amethyst.the_glow.TheGlow
 import gay.amethyst.the_glow.items.ModItems.ItemData
 import gay.amethyst.the_glow.items.ModItems.addToTab
 import gay.amethyst.the_glow.items.ModItems.items
+import gay.amethyst.the_glow.worldgen.ModTreeGrowers
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -17,8 +18,13 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.ColoredFallingBlock
+import net.minecraft.world.level.block.FlowerPotBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
+import net.minecraft.world.level.block.SaplingBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour
+import net.minecraft.world.level.material.MapColor
+import net.minecraft.world.level.material.PushReaction
 
 object ModBlocks {
 	val blocks = mutableMapOf<Block, BlockData>()
@@ -38,12 +44,14 @@ object ModBlocks {
 	val BLUE_NEON = register("blue_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 	val PURPLE_NEON = register("purple_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 
-	val NEON_LOG = register("neon_log", ::RotatedPillarBlock, Blocks.OAK_LOG).set {
-		model = BlockModel.NONE
-	}.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
-	val NEON_PLANKS = register("neon_planks", Blocks.OAK_PLANKS).set {
-		model = BlockModel.NONE
-	}.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val NEON_LOG = register("neon_log", ::RotatedPillarBlock, Blocks.OAK_LOG).noModel().addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val NEON_PLANKS = register("neon_planks", Blocks.OAK_PLANKS).noModel().addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+
+	val RED_NEON_SAPLING = register("red_neon_sapling", { props -> SaplingBlock(ModTreeGrowers.RED_NEON_TREE, props
+	.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)) }).noModel().addToTab(
+		CreativeModeTabs.NATURAL_BLOCKS)
+	val POTTED_RED_NEON_SAPLING = register("potted_red_neon_sapling", { props -> FlowerPotBlock(RED_NEON_SAPLING, props
+	.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)) }, createItem = false).noModel()
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -107,6 +115,8 @@ object ModBlocks {
 	}
 
 	fun Block.set(data: BlockData.() -> Unit) = this.also { blocks[this]?.data() }
+
+	fun Block.noModel() = this.also { blocks[this]?.model = BlockModel.NONE }
 
 	data class BlockData(val id: String) {
 		var name: String? = null

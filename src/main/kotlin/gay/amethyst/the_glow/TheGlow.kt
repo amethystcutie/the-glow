@@ -13,8 +13,8 @@ object TheGlow : ModInitializer {
 	val LOGGER = LoggerFactory.getLogger(MOD_ID)
 
 	override fun onInitialize() {
-		ModItems.init()
 		ModBlocks.init()
+		ModItems.init()
 	}
 
 	fun id(path: String): Identifier

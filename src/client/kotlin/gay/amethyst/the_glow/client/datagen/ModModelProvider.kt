@@ -149,6 +149,14 @@ class ModModelProvider(output: FabricPackOutput): FabricModelProvider(output) {
 				else -> { TheGlow.LOGGER.warn("Block model type for ${data.modelType} is not implemented!") }
 			}
 		}
+
+		// . ݁✨ ۶ৎ ݁˖❄️. ݁ ~custom blocks~ =^. .^= .🎀˚❆ .˚
+		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+		blockModelGenerators.createPlantWithDefaultItem(ModBlocks.RED_NEON_SAPLING, ModBlocks.POTTED_RED_NEON_SAPLING,
+		                                                BlockModelGenerators.PlantType.NOT_TINTED)
+
+		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 	}
 
 	override fun generateItemModels(itemModelGenerators: ItemModelGenerators) {
