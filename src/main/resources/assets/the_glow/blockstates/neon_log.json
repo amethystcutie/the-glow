@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "the_glow:block/neon_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "the_glow:block/neon_log"
+    },
+    "axis=z": {
+      "model": "the_glow:block/neon_log",
+      "x": 90
+    }
+  }
+}

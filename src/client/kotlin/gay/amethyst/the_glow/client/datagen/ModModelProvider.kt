@@ -16,6 +16,7 @@ class ModModelProvider(output: FabricPackOutput): FabricModelProvider(output) {
 	override fun generateBlockStateModels(blockModelGenerators: BlockModelGenerators) {
 		ModBlocks.blocks.forEach { [block, data] ->
 			val model = when (data.model) {
+				BlockModel.NONE -> { return@forEach }
 				BlockModel.CUBE -> TexturedModel.CUBE
 				BlockModel.CUBE_INNER_FACES -> TexturedModel.CUBE_INNER_FACES
 				BlockModel.CUBE_MIRRORED -> TexturedModel.CUBE_MIRRORED

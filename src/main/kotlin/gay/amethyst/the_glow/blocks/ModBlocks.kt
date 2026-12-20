@@ -38,8 +38,12 @@ object ModBlocks {
 	val BLUE_NEON = register("blue_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 	val PURPLE_NEON = register("purple_neon", Blocks.GLOWSTONE).set { translucent = true }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 
-	val NEON_LOG = register("neon_log", ::RotatedPillarBlock, Blocks.OAK_LOG).set { model = BlockModel.COLUMN }.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
-	val NEON_PLANKS = register("neon_planks", Blocks.OAK_PLANKS).addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val NEON_LOG = register("neon_log", ::RotatedPillarBlock, Blocks.OAK_LOG).set {
+		model = BlockModel.NONE
+	}.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
+	val NEON_PLANKS = register("neon_planks", Blocks.OAK_PLANKS).set {
+		model = BlockModel.NONE
+	}.addToTab(CreativeModeTabs.NATURAL_BLOCKS)
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
