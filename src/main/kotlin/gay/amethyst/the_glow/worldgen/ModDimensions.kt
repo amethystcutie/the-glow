@@ -25,8 +25,6 @@ object ModDimensions {
 	val THE_GLOW_LEVEL_KEY = ResourceKey.create(Registries.DIMENSION, TheGlow.id("the_glow"))
 	val THE_GLOW_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, TheGlow.id("the_glow_type"))
 
-
-
 	fun bootstrapType(context: BootstrapContext<DimensionType>) {
 		val timelines = context.lookup(Registries.TIMELINE)
 		val clocks = context.lookup(Registries.WORLD_CLOCK)
