@@ -1,14 +1,13 @@
 package gay.amethyst.the_glow.worldgen
 
 import gay.amethyst.the_glow.TheGlow
+import gay.amethyst.the_glow.tags.ModTimelineTags
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.BlockTags
-import net.minecraft.tags.TimelineTags
 import net.minecraft.util.ARGB
 import net.minecraft.util.valueproviders.ConstantInt
-import net.minecraft.world.attribute.EnvironmentAttribute
 import net.minecraft.world.attribute.EnvironmentAttributeMap
 import net.minecraft.world.attribute.EnvironmentAttributes
 import net.minecraft.world.clock.WorldClocks
@@ -19,12 +18,14 @@ import net.minecraft.world.level.dimension.DimensionType
 import net.minecraft.world.level.dimension.LevelStem
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings
-import java.util.Optional
+import java.util.*
 
 object ModDimensions {
 	val THE_GLOW_KEY = ResourceKey.create(Registries.LEVEL_STEM, TheGlow.id("the_glow"))
 	val THE_GLOW_LEVEL_KEY = ResourceKey.create(Registries.DIMENSION, TheGlow.id("the_glow"))
 	val THE_GLOW_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, TheGlow.id("the_glow_type"))
+
+
 
 	fun bootstrapType(context: BootstrapContext<DimensionType>) {
 		val timelines = context.lookup(Registries.TIMELINE)
@@ -49,7 +50,7 @@ object ModDimensions {
 				.set(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, ARGB.vector3fFromRGB24(0xffe3ea))
 				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0xd2a1ff))
 				.build(),
-			timelines.getOrThrow(TimelineTags.UNIVERSAL),
+			timelines.getOrThrow(ModTimelineTags.IN_THE_GLOW),
 			Optional.of(clocks.getOrThrow(WorldClocks.OVERWORLD))
 		))
 	}
