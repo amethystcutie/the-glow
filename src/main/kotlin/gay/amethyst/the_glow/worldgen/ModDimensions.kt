@@ -6,8 +6,11 @@ import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.TimelineTags
+import net.minecraft.util.ARGB
 import net.minecraft.util.valueproviders.ConstantInt
+import net.minecraft.world.attribute.EnvironmentAttribute
 import net.minecraft.world.attribute.EnvironmentAttributeMap
+import net.minecraft.world.attribute.EnvironmentAttributes
 import net.minecraft.world.clock.WorldClocks
 import net.minecraft.world.level.CardinalLighting
 import net.minecraft.world.level.biome.Biomes
@@ -38,13 +41,16 @@ object ModDimensions {
 			256,
 			256,
 			blocks.getOrThrow(BlockTags.INFINIBURN_OVERWORLD),
-			0.75f,
+			.3f,
 			DimensionType.MonsterSettings(ConstantInt.of(0), 0),
 			DimensionType.Skybox.OVERWORLD,
 			CardinalLighting.Type.DEFAULT,
 			EnvironmentAttributeMap.builder()
+				.set(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, ARGB.vector3fFromRGB24(0xffe3ea))
+				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0xd2a1ff))
 				.build(),
-			timelines.getOrThrow(TimelineTags.IN_OVERWORLD), Optional.of(clocks.getOrThrow(WorldClocks.OVERWORLD))
+			timelines.getOrThrow(TimelineTags.UNIVERSAL),
+			Optional.of(clocks.getOrThrow(WorldClocks.OVERWORLD))
 		))
 	}
 
