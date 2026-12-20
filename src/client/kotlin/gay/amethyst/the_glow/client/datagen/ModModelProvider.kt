@@ -154,7 +154,18 @@ class ModModelProvider(output: FabricPackOutput): FabricModelProvider(output) {
 		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 		blockModelGenerators.createPlantWithDefaultItem(ModBlocks.RED_NEON_SAPLING, ModBlocks.POTTED_RED_NEON_SAPLING,
-		                                                BlockModelGenerators.PlantType.NOT_TINTED)
+														BlockModelGenerators.PlantType.NOT_TINTED)
+		blockModelGenerators.createPlantWithDefaultItem(ModBlocks.ORANGE_NEON_SAPLING, ModBlocks.POTTED_ORANGE_NEON_SAPLING,
+														BlockModelGenerators.PlantType.NOT_TINTED)
+		blockModelGenerators.createPlantWithDefaultItem(ModBlocks.YELLOW_NEON_SAPLING, ModBlocks.POTTED_YELLOW_NEON_SAPLING,
+														BlockModelGenerators.PlantType.NOT_TINTED)
+		blockModelGenerators.createPlantWithDefaultItem(ModBlocks.GREEN_NEON_SAPLING, ModBlocks.POTTED_GREEN_NEON_SAPLING,
+														BlockModelGenerators.PlantType.NOT_TINTED)
+		blockModelGenerators.createPlantWithDefaultItem(ModBlocks.BLUE_NEON_SAPLING, ModBlocks.POTTED_BLUE_NEON_SAPLING,
+														BlockModelGenerators.PlantType.NOT_TINTED)
+		blockModelGenerators.createPlantWithDefaultItem(ModBlocks.PURPLE_NEON_SAPLING, ModBlocks.POTTED_PURPLE_NEON_SAPLING,
+														BlockModelGenerators.PlantType.NOT_TINTED)
+
 
 		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 	}

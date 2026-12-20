@@ -52,6 +52,32 @@ object ModBlocks {
 		CreativeModeTabs.NATURAL_BLOCKS)
 	val POTTED_RED_NEON_SAPLING = register("potted_red_neon_sapling", { props -> FlowerPotBlock(RED_NEON_SAPLING, props
 	.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)) }, createItem = false).noModel()
+	val ORANGE_NEON_SAPLING = register("orange_neon_sapling", { props -> SaplingBlock(ModTreeGrowers.ORANGE_NEON_TREE, props
+		.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)) }).noModel().addToTab(
+		CreativeModeTabs.NATURAL_BLOCKS)
+	val POTTED_ORANGE_NEON_SAPLING = register("potted_orange_neon_sapling", { props -> FlowerPotBlock(ORANGE_NEON_SAPLING, props
+		.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)) }, createItem = false).noModel()
+	val YELLOW_NEON_SAPLING = register("yellow_neon_sapling", { props -> SaplingBlock(ModTreeGrowers.YELLOW_NEON_TREE, props
+		.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)) }).noModel().addToTab(
+		CreativeModeTabs.NATURAL_BLOCKS)
+	val POTTED_YELLOW_NEON_SAPLING = register("potted_yellow_neon_sapling", { props -> FlowerPotBlock(YELLOW_NEON_SAPLING, props
+		.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)) }, createItem = false).noModel()
+	val GREEN_NEON_SAPLING = register("green_neon_sapling", { props -> SaplingBlock(ModTreeGrowers.GREEN_NEON_TREE, props
+		.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)) }).noModel().addToTab(
+		CreativeModeTabs.NATURAL_BLOCKS)
+	val POTTED_GREEN_NEON_SAPLING = register("potted_green_neon_sapling", { props -> FlowerPotBlock(GREEN_NEON_SAPLING, props
+		.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)) }, createItem = false).noModel()
+	val BLUE_NEON_SAPLING = register("blue_neon_sapling", { props -> SaplingBlock(ModTreeGrowers.BLUE_NEON_TREE, props
+		.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)) }).noModel().addToTab(
+		CreativeModeTabs.NATURAL_BLOCKS)
+	val POTTED_BLUE_NEON_SAPLING = register("potted_blue_neon_sapling", { props -> FlowerPotBlock(BLUE_NEON_SAPLING, props
+		.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)) }, createItem = false).noModel()
+	val PURPLE_NEON_SAPLING = register("purple_neon_sapling", { props -> SaplingBlock(ModTreeGrowers.PURPLE_NEON_TREE, props
+		.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)) }).noModel().addToTab(
+		CreativeModeTabs.NATURAL_BLOCKS)
+	val POTTED_PURPLE_NEON_SAPLING = register("potted_purple_neon_sapling", { props -> FlowerPotBlock(PURPLE_NEON_SAPLING, props
+		.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)) }, createItem = false).noModel()
+
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

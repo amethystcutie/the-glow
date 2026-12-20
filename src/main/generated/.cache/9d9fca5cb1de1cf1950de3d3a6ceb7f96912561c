@@ -1,2 +1,7 @@
 // 26.4.1	-999999999-01-01T00:00:00	The Glow/The Glow World Generation
-a35023db03e98a9baed50a9bb1e0d145b9a18a46 data/the_glow/worldgen/feature/red_neon_tree.json
+8f4c0f6697518f9e0691817b09ca0932054c6b46 data/the_glow/worldgen/feature/blue_neon_tree.json
+84dbbd472753d0453a057890840899507448a2f9 data/the_glow/worldgen/feature/green_neon_tree.json
+0761f9e97bf05ebcb529d71a6441e54987fe0d05 data/the_glow/worldgen/feature/orange_neon_tree.json
+3883ee38ed1606f66fe6e71edfd2bb3a00585546 data/the_glow/worldgen/feature/purple_neon_tree.json
+847717a186d78562809619e7bc0a9e0574dc1052 data/the_glow/worldgen/feature/red_neon_tree.json
+a3881397e0c3063b05c1fa3a6649b031ec809d6d data/the_glow/worldgen/feature/yellow_neon_tree.json

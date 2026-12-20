@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:tree",
+  "below_trunk_provider": "minecraft:soil_beneath_tree",
+  "decorators": [],
+  "foliage_placer": {
+    "type": "minecraft:fancy_foliage_placer",
+    "height": 4,
+    "offset": 3,
+    "radius": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 3,
+      "min_inclusive": 2
+    }
+  },
+  "foliage_provider": {
+    "id": "the_glow:green_neon"
+  },
+  "ignore_vines": false,
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 0,
+    "upper_size": 0
+  },
+  "trunk_placer": {
+    "type": "minecraft:forking_trunk_placer",
+    "base_height": 4,
+    "height_rand_a": 3,
+    "height_rand_b": 4
+  },
+  "trunk_provider": {
+    "id": "the_glow:neon_log",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

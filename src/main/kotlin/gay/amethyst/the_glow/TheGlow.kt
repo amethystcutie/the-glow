@@ -4,13 +4,14 @@ import gay.amethyst.the_glow.blocks.ModBlocks
 import gay.amethyst.the_glow.items.ModItems
 import net.fabricmc.api.ModInitializer
 import net.minecraft.resources.Identifier
+import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import util.init
 
 object TheGlow : ModInitializer {
 	const val MOD_ID: String = "the_glow"
 
-	val LOGGER = LoggerFactory.getLogger(MOD_ID)
+	val LOGGER: Logger = LoggerFactory.getLogger(MOD_ID)
 
 	override fun onInitialize() {
 		ModBlocks.init()

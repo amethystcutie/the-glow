@@ -4,9 +4,13 @@
   "decorators": [],
   "foliage_placer": {
     "type": "minecraft:fancy_foliage_placer",
-    "height": 3,
-    "offset": 0,
-    "radius": 2
+    "height": 4,
+    "offset": 3,
+    "radius": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 3,
+      "min_inclusive": 2
+    }
   },
   "foliage_provider": {
     "id": "the_glow:red_neon"
@@ -20,8 +24,8 @@
   "trunk_placer": {
     "type": "minecraft:forking_trunk_placer",
     "base_height": 4,
-    "height_rand_a": 2,
-    "height_rand_b": 0
+    "height_rand_a": 3,
+    "height_rand_b": 4
   },
   "trunk_provider": {
     "id": "the_glow:neon_log",
