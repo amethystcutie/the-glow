@@ -2,7 +2,8 @@
   "parent": "block/block",
   "textures": {
     "side": "the_glow:block/neon_log",
-    "top": "the_glow:block/neon_log_top"
+    "top": "the_glow:block/neon_log_top",
+    "particle": "#top"
   },
   "elements": [
     {   "from": [ 0, 0, 0 ],
