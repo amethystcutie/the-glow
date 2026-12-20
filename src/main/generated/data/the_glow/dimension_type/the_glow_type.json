@@ -1,7 +1,7 @@
 {
-  "ambient_light": 0.3,
+  "ambient_light": 0.1,
   "attributes": {
-    "minecraft:visual/ambient_light_color": "#ffe3ea",
+    "minecraft:visual/ambient_light_color": "#10071f",
     "minecraft:visual/sky_color": "#d2a1ff"
   },
   "coordinate_scale": 1.0,

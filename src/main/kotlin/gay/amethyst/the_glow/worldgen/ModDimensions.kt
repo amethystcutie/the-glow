@@ -40,17 +40,19 @@ object ModDimensions {
 			256,
 			256,
 			blocks.getOrThrow(BlockTags.INFINIBURN_OVERWORLD),
-			.3f,
+			0.1f,
 			DimensionType.MonsterSettings(ConstantInt.of(0), 0),
 			DimensionType.Skybox.OVERWORLD,
 			CardinalLighting.Type.DEFAULT,
 			EnvironmentAttributeMap.builder()
-				.set(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, ARGB.vector3fFromRGB24(0xffe3ea))
+				.set(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, ARGB.vector3fFromRGB24(0x10071f))
 				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0xd2a1ff))
 				.build(),
 			timelines.getOrThrow(ModTimelineTags.IN_THE_GLOW),
 			Optional.of(clocks.getOrThrow(WorldClocks.OVERWORLD))
 		))
+
+
 	}
 
 	fun bootstrapStem(context: BootstrapContext<LevelStem>) {
