@@ -1,9 +1,11 @@
 package gay.amethyst.the_glow
 
+import gay.amethyst.the_glow.blocks.ModBlocks
 import gay.amethyst.the_glow.items.ModItems
 import net.fabricmc.api.ModInitializer
 import net.minecraft.resources.Identifier
 import org.slf4j.LoggerFactory
+import util.init
 
 object TheGlow : ModInitializer {
 	const val MOD_ID: String = "the_glow"
@@ -12,6 +14,7 @@ object TheGlow : ModInitializer {
 
 	override fun onInitialize() {
 		ModItems.init()
+		ModBlocks.init()
 	}
 
 	fun id(path: String): Identifier

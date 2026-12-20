@@ -1,5 +1,17 @@
 // 26.4.1	-999999999-01-01T00:00:00	The Glow/Model Definitions
+65a0effc83beb0253230b468ea2b4b2557fe3abd assets/the_glow/blockstates/glitter.json
+1299f5e188ad27cc125c27bd67b8e77cb8b66a16 assets/the_glow/blockstates/glittering_pearlslate.json
+80c315af2e84126126d56f3ac76eff5476256f71 assets/the_glow/blockstates/kyanite_ore.json
+85a5894177cac37bc853b80aefaad92abef33131 assets/the_glow/blockstates/pearlslate.json
+2e03b7f34ccad3c1604f3092b23c6203dc291516 assets/the_glow/items/glitter.json
+b1ee9dcab38e3e90dd521e071f845a5203523b7c assets/the_glow/items/glittering_pearlslate.json
 ab4c7d4dc68180600d6d7f73eee0c4e48ae31f5f assets/the_glow/items/kyanite.json
+07c562a0501d51a8dfbbc6e5fdc6b9a8e89e81ba assets/the_glow/items/kyanite_ore.json
+2104b1314ce1335216f5deb0a4bee152da8ca4ad assets/the_glow/items/pearlslate.json
 798de9f45d7314a9afa1c6102a8bc7269d405487 assets/the_glow/items/raw_kyanite.json
+101e2886c320b2f3b3f395078650a4d75900587f assets/the_glow/models/block/glitter.json
+24bc6a53ca413b72d8967e7040da0942fa18832d assets/the_glow/models/block/glittering_pearlslate.json
+5e52d033da4fcf11dd514891a96ddc880d4202b2 assets/the_glow/models/block/kyanite_ore.json
+4998a82ff5c997eafbca8ea7afb143926b23f429 assets/the_glow/models/block/pearlslate.json
 aa96c2d826461ddeb77c17d30f5d726fb3176ffe assets/the_glow/models/item/kyanite.json
 e6316f00cc60a8756e1ce2885b0a2333a528376c assets/the_glow/models/item/raw_kyanite.json
