@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "the_glow:kyanite",
+  "ingredient": "the_glow:raw_kyanite",
+  "result": {
+    "id": "the_glow:kyanite"
+  }
+}

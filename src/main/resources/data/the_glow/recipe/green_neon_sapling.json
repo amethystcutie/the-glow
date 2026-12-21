@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "the_glow:neon_saplings",
+  "key": {
+    "s": {
+      "tag": "minecraft:saplings"
+    },
+    "n": {
+      "item": "the_glow:green_neon"
+    }
+  },
+  "pattern": [
+    " n ",
+    "nsn",
+    " n "
+  ],
+  "result": {
+    "id": "the_glow:green_neon_sapling"
+  }
+}
