@@ -6,20 +6,32 @@ import gay.amethyst.the_glow.items.ModItems
 import gay.amethyst.the_glow.items.ModItems.addToTab
 import gay.amethyst.the_glow.worldgen.ModTreeGrowers
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.Registry
+import net.minecraft.core.cauldron.CauldronInteraction
+import net.minecraft.core.cauldron.CauldronInteractions
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.references.BlockItemId
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.tags.TagKey
 import net.minecraft.util.ColorRGBA
-import net.minecraft.util.valueproviders.UniformInt
+import net.minecraft.util.Prediction
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.*
 import net.minecraft.world.level.block.grower.TreeGrower
 import net.minecraft.world.level.block.sounds.BlockSoundSets
@@ -27,10 +39,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
-import net.minecraft.world.level.storage.loot.LootPool
-import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
-import net.minecraft.world.level.storage.loot.providers.number.ints.UniformGenerator
+import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
+import net.minecraft.world.phys.shapes.Shapes
+import net.minecraft.world.phys.shapes.VoxelShape
 
 object ModBlocks {
 	val blocks = mutableMapOf<Block, BlockData>()
@@ -93,7 +106,17 @@ object ModBlocks {
 		drops = Drop.DropNothing
 	}
 
+	val SHIMMER_CAULDRON = register("shimmer_cauldron", ::ShimmerCauldron, Blocks.LAVA_CAULDRON, createItem = false).noModel()
+
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+	fun init() {
+		CauldronInteractions.EMPTY.put(ModItems.SHIMMER_BUCKET) { _, level, pos, player, hand, itemInHand ->
+			CauldronInteractions.emptyBucket(
+				level, pos, player, hand, itemInHand, SHIMMER_CAULDRON.defaultBlockState(), SoundEvents.AMETHYST_BLOCK_CHIME
+			)
+		}
+	}
 
 	fun registerNeonSapling(id: String, tree: TreeGrower) = register("${id}_neon_sapling", { props ->
 		object : SaplingBlock(

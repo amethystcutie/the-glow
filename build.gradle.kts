@@ -16,6 +16,8 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	accessWidenerPath = file("src/main/resources/the_glow.accesswidener")
+
 	mods {
 		register("the_glow") {
 			sourceSet(sourceSets.main.get())

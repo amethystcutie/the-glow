@@ -25,7 +25,7 @@ object TheGlowClient : ClientModInitializer {
 				Material(TheGlow.id("block/shimmer_still")),
 				Material(TheGlow.id("block/shimmer_flow")),
 				Material(Identifier.withDefaultNamespace("block/water_overlay")),
-				BlockTintSources.constant(ARGB.color(0.7f,0xDEA3BB))
+				BlockTintSources.constant(ARGB.white(1f))
 			)
 		)
 
