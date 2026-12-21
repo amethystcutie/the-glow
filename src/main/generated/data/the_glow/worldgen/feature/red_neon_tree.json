@@ -1,6 +1,8 @@
 {
   "type": "minecraft:tree",
-  "below_trunk_provider": "minecraft:soil_beneath_tree",
+  "below_trunk_provider": {
+    "id": "the_glow:glitter"
+  },
   "decorators": [],
   "foliage_placer": {
     "type": "minecraft:fancy_foliage_placer",

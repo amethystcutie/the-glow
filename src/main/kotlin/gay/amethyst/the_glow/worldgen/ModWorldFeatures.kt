@@ -46,8 +46,7 @@ object ModWorldFeatures {
 				4
 			),
 
-			TwoLayersFeatureSize(0, 0, 0),
-			context.lookup(Registries.BLOCK_STATE_PROVIDER).getOrThrow(BlockStateProviders.SOIL_BENEATH_TREE)
+			TwoLayersFeatureSize(0, 0, 0), BlockStateProvider.holderOf(ModBlocks.GLITTER)
 		).build()
 	)
 }

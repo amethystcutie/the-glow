@@ -1,0 +1,9 @@
+// 26.4.1	-999999999-01-01T00:00:00	The Glow/Tags for minecraft:block
+c34cbda74a53c203a3170a07cef3efe369475443 data/minecraft/tags/block/flower_pots.json
+8cde2d0b8c5fc1a75a18376ca864d8c122a4f4ce data/minecraft/tags/block/logs.json
+3505e0125ba228229dbca3f65f5c25f79277846a data/minecraft/tags/block/mineable/axe.json
+b296eafb63bf60d178d116086507f4b4b58c410f data/minecraft/tags/block/mineable/pickaxe.json
+06e8f98392ae348f6f437581d0f3c38fa881099a data/minecraft/tags/block/mineable/shovel.json
+3a909fb708fee3fc852bb7010e4488ffc7cd13b4 data/minecraft/tags/block/needs_iron_tool.json
+6af4c65b932bbe566a08f0f6aa244d1649dd02ae data/minecraft/tags/block/planks.json
+b8a5aee65775e9fcd02d7edf26f8d1e07ffdac02 data/minecraft/tags/block/saplings.json

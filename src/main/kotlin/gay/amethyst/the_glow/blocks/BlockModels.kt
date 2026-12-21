@@ -1,5 +1,22 @@
 package gay.amethyst.the_glow.blocks
 
+import net.minecraft.core.Holder
+import net.minecraft.world.item.Item
+import net.minecraft.world.level.ItemLike
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.storage.loot.LootTable
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider
+import net.minecraft.world.level.storage.loot.providers.number.ints.UniformGenerator
+
+sealed interface Drop {
+	data object DropNothing : Drop
+	data object DropSelf : Drop
+	data object DropWithSilkTouch : Drop
+	data class DropItem(val item: Item) : Drop
+	data class DropLootTable(val table: LootTable.Builder) : Drop
+	data class DropOre(val dropItem: ItemLike, val count: Holder<ContextIntProvider>) : Drop
+}
+
 enum class BlockModelType {
 	ACTIVE_RAIL,
 	AIR_LIKE_BLOCK,

@@ -1,5 +1,7 @@
 package gay.amethyst.the_glow
 
+import gay.amethyst.the_glow.datagen.ModBlockLootTableProvider
+import gay.amethyst.the_glow.datagen.ModBlockTagProvider
 import gay.amethyst.the_glow.datagen.ModItemTagProvider
 import gay.amethyst.the_glow.datagen.ModRegistryDataProvider
 import gay.amethyst.the_glow.datagen.ModWorldgenProvider
@@ -17,6 +19,8 @@ object TheGlowDataGenerator : DataGeneratorEntrypoint {
 		pack.addProvider(::ModRegistryDataProvider)
 		pack.addProvider(::ModWorldgenProvider)
 		pack.addProvider(::ModItemTagProvider)
+		pack.addProvider(::ModBlockTagProvider)
+		pack.addProvider(::ModBlockLootTableProvider)
 	}
 
 	override fun buildRegistry(registryBuilder: RegistrySetBuilder) {
