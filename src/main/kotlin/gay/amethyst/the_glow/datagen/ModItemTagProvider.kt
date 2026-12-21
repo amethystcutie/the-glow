@@ -1,9 +1,8 @@
 package gay.amethyst.the_glow.datagen
 
-import gay.amethyst.the_glow.TheGlow
 import gay.amethyst.the_glow.blocks.ModBlocks
 import gay.amethyst.the_glow.items.ModItems
-import gay.amethyst.the_glow.items.ModItems.key
+import gay.amethyst.the_glow.items.ModItems.id
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider
 import net.minecraft.core.HolderLookup
@@ -23,13 +22,13 @@ class ModItemTagProvider(output: FabricPackOutput, registriesFuture: Completable
 
 		ModItems.items.forEach { [item, data] ->
 			data.tags.forEach {
-				tags.getOrPut(it) { mutableSetOf() }.add(item.key)
+				tags.getOrPut(it) { mutableSetOf() }.add(item.id)
 			}
 		}
 
 		ModBlocks.blocks.forEach { [block, data] ->
 			data.itemTags.forEach {
-				tags.getOrPut(it) { mutableSetOf() }.add(block.asItem().key)
+				tags.getOrPut(it) { mutableSetOf() }.add(block.asItem().id)
 			}
 		}
 

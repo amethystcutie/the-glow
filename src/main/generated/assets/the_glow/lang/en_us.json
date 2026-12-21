@@ -21,9 +21,11 @@
   "block.the_glow.purple_neon_sapling": "Purple Neon Sapling",
   "block.the_glow.red_neon": "Red Neon",
   "block.the_glow.red_neon_sapling": "Red Neon Sapling",
+  "block.the_glow.shimmer": "Shimmer",
   "block.the_glow.yellow_neon": "Yellow Neon",
   "block.the_glow.yellow_neon_sapling": "Yellow Neon Sapling",
   "creativeTab.the_glow": "The Glow",
   "item.the_glow.kyanite": "Kyanite",
-  "item.the_glow.raw_kyanite": "Raw Kyanite"
+  "item.the_glow.raw_kyanite": "Raw Kyanite",
+  "item.the_glow.shimmer_bucket": "Shimmer Bucket"
 }

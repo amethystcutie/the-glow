@@ -5,10 +5,14 @@ This is a Minecraft dimension mod
 ## current ideas
 ### new dimension 
 - [x] bright and glowing
-- [ ] enter through shimmer
-- [ ] 5 new biomes 
-- [ ] 
+- [x] enter through shimmer
+- [x] glowing trees
+- [ ] new terrain blocks
+- [ ] kyanite ore
+- [ ] biomes
 ### items
 - [x] kyanite
-- [ ] shimmer
-- [ ] 
+- [x] shimmer
+- [ ] pearlslate
+- [ ] glitter
+- [ ] neon
